@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sketch</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img class="logo" src="icons/icon48.png" alt="">
+    <div class="title">
+      <h1>Sketch</h1>
+      <p id="stateText">Hold the right mouse button and drag</p>
+    </div>
+    <label class="switch" title="Enable / disable drawing (Alt+Shift+D)">
+      <input type="checkbox" id="enabled">
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <main id="controls">
+    <section>
+      <h2>Shape</h2>
+      <div class="seg" id="shape">
+        <button data-value="free" title="Freehand">
+          <svg viewBox="0 0 24 24"><path d="M3 17c3-6 5-9 7-6s2 7 5 4 4-9 6-9"/></svg>
+        </button>
+        <button data-value="line" title="Line (Shift: snap 45°)">
+          <svg viewBox="0 0 24 24"><path d="M4 20 20 4"/></svg>
+        </button>
+        <button data-value="arrow" title="Arrow (Shift: snap 45°)">
+          <svg viewBox="0 0 24 24"><path d="M4 20 20 4M11 4h9v9"/></svg>
+        </button>
+        <button data-value="rect" title="Rectangle (Shift: square)">
+          <svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/></svg>
+        </button>
+        <button data-value="ellipse" title="Ellipse (Shift: circle)">
+          <svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="6.5"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Line style</h2>
+      <div class="chips" id="style">
+        <button data-value="solid">Solid</button>
+        <button data-value="dashed">Dashed</button>
+        <button data-value="dotted">Dotted</button>
+        <button data-value="glow">Neon</button>
+        <button data-value="highlighter">Highlighter</button>
+        <button data-value="rainbow">Rainbow</button>
+        <button data-value="laser" title="A short trail that follows the pointer">Laser</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Color</h2>
+      <div class="colors">
+        <input type="color" id="color" title="Custom color">
+        <div class="swatches" id="swatches"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Thickness <span class="value" id="widthValue"></span></h2>
+      <input type="range" id="width" min="1" max="40" step="1">
+    </section>
+
+    <section>
+      <h2>Stays on page <span class="value" id="durationValue"></span></h2>
+      <div class="chips" id="durationPresets">
+        <button data-value="1">1s</button>
+        <button data-value="3">3s</button>
+        <button data-value="5">5s</button>
+        <button data-value="10">10s</button>
+        <button data-value="30">30s</button>
+        <button data-value="0">Forever</button>
+      </div>
+      <label class="custom">
+        Custom:
+        <input type="number" id="duration" min="0" max="3600" step="0.5">
+        seconds <span class="muted">(0 = forever)</span>
+      </label>
+    </section>
+
+    <section>
+      <h2>Preview</h2>
+      <canvas id="preview" width="352" height="70"></canvas>
+    </section>
+  </main>
+
+  <footer>
+    <button id="clear" class="btn">Clear drawings on this page</button>
+    <p class="muted hint">
+      <b>Esc</b> clears drawings &middot; <b>Shift</b> snaps shapes<br>
+      <b>Alt+Shift+D</b> on/off &middot; <b>Alt+Shift+C</b> clear
+    </p>
+  </footer>
+
+  <script src="draw.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
